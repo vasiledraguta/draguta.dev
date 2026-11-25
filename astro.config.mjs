@@ -37,6 +37,15 @@ export default defineConfig({
     },
     {
       provider: fontProviders.google(),
+      name: "Newsreader",
+      cssVariable: "--font-newsreader",
+      weights: ["300 500"],
+      styles: ["italic"],
+      subsets: ["latin", "latin-ext"],
+      fallbacks: ["ui-serif", "Charter", "Iowan Old Style", "Georgia", "serif"],
+    },
+    {
+      provider: fontProviders.google(),
       name: "JetBrains Mono",
       cssVariable: "--font-jetbrains-mono",
       weights: ["400"],

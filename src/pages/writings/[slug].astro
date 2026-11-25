@@ -20,11 +20,11 @@ const { Content, headings } = await render(writing);
 ---
 
 <Layout title={writing.data.title} description={writing.data.description}>
-  <article class="relative pt-16">
-    <header class="space-y-2 mb-stack">
-      <h1>{writing.data.title}</h1>
+  <article class="relative">
+    <header class="mb-10">
+      <h1 class="wordmark">{writing.data.title}</h1>
       <time
-        class="block font-mono text-xs text-muted"
+        class="block tagline"
         datetime={writing.data.date.toISOString()}
       >
         {formatDate(writing.data.date)}
@@ -32,7 +32,7 @@ const { Content, headings } = await render(writing);
     </header>
 
     <aside
-      class="mb-stack xl:absolute xl:inset-y-0 xl:right-full xl:mb-0 xl:mr-16 xl:w-36 xl:pt-17"
+      class="mb-stack xl:absolute xl:inset-y-0 xl:right-full xl:mb-0 xl:mr-16 xl:w-36 xl:pt-24"
     >
       <div class="xl:sticky xl:top-8">
         <TableOfContents headings={headings} />
@@ -46,9 +46,5 @@ const { Content, headings } = await render(writing);
     >
       <Content components={{ Hint, a: Link }} />
     </div>
-
-    <a href="/writings" class="inline-block whitespace-nowrap mt-stack">
-      back to writings
-    </a>
   </article>
 </Layout>

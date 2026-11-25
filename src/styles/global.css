@@ -1,61 +1,86 @@
 @import "tailwindcss";
 
-@custom-variant dark (@media (prefers-color-scheme: dark));
-
 @theme {
   --font-sans: var(--font-onest);
-  --font-serif: ui-serif, Charter, "Iowan Old Style", Georgia, serif;
+  --font-serif: var(--font-newsreader);
   --font-mono: var(--font-jetbrains-mono);
 
-  --text-xs: calc(var(--spacing) * 3);
+  --text-xs: 12px;
   --text-xs--line-height: 1.5;
-  --text-sm: initial;
-  --text-base: 1rem;
+  --text-sm: 13px;
+  --text-sm--line-height: 1.5;
+  --text-base: 14px;
   --text-base--line-height: 1.6;
   --text-lg: initial;
   --text-xl: initial;
   --text-2xl: initial;
   --text-3xl: initial;
 
-  --tracking-normal: -0.01em;
-  --tracking-tight: -0.02em;
+  --tracking-normal: calc(-1em / 200);
+  --tracking-tight: calc(-1em / 100);
 
-  --spacing-stack: calc(var(--spacing) * 7);
+  --spacing-stack: calc(var(--spacing) * 6);
+  --spacing-section: calc(var(--spacing) * 16);
 
   --tap-x: calc(var(--spacing) * 2);
   --tap-y: var(--spacing);
 
-  --measure: 40rem;
+  --measure: 36rem;
 
-  --color-background: #f2f0e8;
-  --color-foreground: #0f0e08;
-  --color-muted: #6e6c62;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --color-background: #fdfdfc;
+  --color-foreground: #21201c;
+  --color-muted: #63635e;
+  --color-faint: #8d8d86;
+  --color-border: #e9e9e7;
+  --color-hover: #f5f4f4;
+
+  --weight-body: 450;
+}
+
+:root {
+  color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-background: #0a0a0a;
-    --color-foreground: #fafafa;
-    --color-muted: #a3a3a3;
+    --color-background: #111110;
+    --color-foreground: #eeeeec;
+    --color-muted: #b5b3ad;
+    --color-faint: #7c7b74;
+    --color-border: #2a2a28;
+    --color-hover: #1b1b19;
   }
+}
+
+@media (min-width: 640px) {
+  :root {
+    --spacing-section: calc(var(--spacing) * 28);
+  }
+}
+
+html {
+  background-color: var(--color-background);
 }
 
 body {
   font-family: var(--font-sans);
   font-size: var(--text-base);
   line-height: var(--text-base--line-height);
-  font-weight: 450;
+  font-weight: var(--weight-body);
   letter-spacing: var(--tracking-normal);
   text-rendering: optimizeLegibility;
   background-color: var(--color-background);
   color: var(--color-foreground);
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--color-foreground) 12%, transparent);
 }
 
 @layer base {
@@ -66,7 +91,7 @@ body {
   h5,
   h6 {
     font-size: var(--text-base);
-    font-weight: 500;
+    font-weight: 550;
     line-height: var(--text-base--line-height);
     letter-spacing: var(--tracking-tight);
     text-wrap: balance;
@@ -78,7 +103,7 @@ body {
 
   strong,
   b {
-    font-weight: 600;
+    font-weight: 550;
   }
 
   em,
@@ -86,13 +111,21 @@ body {
   cite {
     font-family: var(--font-serif);
     font-style: italic;
+    font-weight: 400;
+    font-size: calc(1em * 15 / 14);
     letter-spacing: normal;
+    line-height: 1;
   }
 
   a {
-    color: var(--color-muted);
+    color: var(--color-foreground);
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(
+      in srgb,
+      var(--color-foreground) 25%,
+      transparent
+    );
     text-underline-offset: calc(1em / 5);
     padding: var(--tap-y) var(--tap-x);
     margin: calc(-1 * var(--tap-y)) calc(-1 * var(--tap-x));
@@ -100,12 +133,14 @@ body {
 
   a,
   button {
-    transition: color 0.15s ease;
+    transition:
+      color 0.15s ease,
+      text-decoration-color 0.15s ease,
+      opacity 0.15s ease;
   }
 
-  a:hover,
-  button:hover {
-    color: var(--color-foreground);
+  a:hover {
+    text-decoration-color: var(--color-foreground);
   }
 }
 
@@ -120,29 +155,98 @@ button.link-item:hover {
   color: var(--color-foreground);
 }
 
-/* external links: small ↗ after any new-tab link (social nav excluded) */
-a[target="_blank"]:not(.link-item)::after {
+a[target="_blank"]:not(.link-item, .row)::after,
+.row-external::after {
   content: "↗";
   display: inline-block;
-  margin-left: 0.15em;
-  font-size: 0.8em;
+  margin-left: calc(1em / 6);
+  font-size: calc(1em * 4 / 5);
   text-decoration: none;
-  opacity: 0.6;
+  color: var(--color-faint);
   transition:
-    opacity 0.15s ease,
-    transform 0.15s ease;
+    color 0.15s ease,
+    transform 0.15s var(--ease-out);
 }
 
-a[target="_blank"]:not(.link-item):hover::after {
-  opacity: 1;
+a[target="_blank"]:not(.link-item, .row):hover::after,
+.row:hover .row-external::after {
+  color: var(--color-foreground);
   transform: translate(1px, -1px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  a[target="_blank"]:not(.link-item):hover::after {
+  a[target="_blank"]:not(.link-item, .row):hover::after,
+  .row:hover .row-external::after {
     transform: none;
   }
 }
+
+.section-label {
+  color: var(--color-foreground);
+  font-weight: 550;
+  margin-bottom: calc(var(--spacing) * 4);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+  margin: 0 calc(var(--spacing) * -4);
+  border-radius: calc(var(--spacing) * 2);
+  color: var(--color-foreground);
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+@media (min-width: 640px) {
+  .row {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 6);
+    padding-block: calc(var(--spacing) * 3);
+  }
+}
+
+.row-title {
+  flex-shrink: 0;
+}
+
+.row-meta {
+  color: var(--color-muted);
+  text-align: left;
+}
+
+@media (min-width: 640px) {
+  .row-meta {
+    text-align: right;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.row:hover {
+    background-color: var(--color-hover);
+  }
+}
+
+.row-meta {
+  font-variant-numeric: tabular-nums;
+}
+
+.wordmark {
+  font-weight: 550;
+}
+
+.tagline {
+  color: var(--color-muted);
+}
+
 
 @utility measure {
   max-width: var(--measure);

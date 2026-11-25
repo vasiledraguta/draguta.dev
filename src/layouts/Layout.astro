@@ -2,7 +2,6 @@
 import "../styles/global.css";
 import { Font } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
-import Links from "@/components/Links.astro";
 import Footer from "@/components/Footer.astro";
 
 interface Props {
@@ -20,6 +19,8 @@ const {
   imageAlt = "A meadow and hills, from the site's background video.",
   noindex = false,
 } = Astro.props;
+
+const isHome = Astro.url.pathname === "/";
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const absoluteImage = new URL(image, Astro.site);
@@ -61,12 +62,12 @@ const jsonLd = {
     <!-- Theme Color -->
     <meta
       name="theme-color"
-      content="#f2f0e8"
+      content="#fdfdfc"
       media="(prefers-color-scheme: light)"
     />
     <meta
       name="theme-color"
-      content="#0a0a0a"
+      content="#111110"
       media="(prefers-color-scheme: dark)"
     />
 
@@ -115,23 +116,26 @@ const jsonLd = {
 
     <!-- Fonts -->
     <Font cssVariable="--font-onest" preload />
+    <Font cssVariable="--font-newsreader" />
     <Font cssVariable="--font-jetbrains-mono" />
 
     <ClientRouter />
   </head>
   <body>
-    <div id="site-content" class="transition-opacity duration-500">
-      <div
-        class="relative z-10 flex flex-col min-h-screen mx-auto px-8 max-w-4xl"
-      >
-        <header class="py-6">
-          <Links />
-        </header>
-        <main class="flex-1 flex flex-col">
-          <slot />
-        </main>
-        <Footer />
-      </div>
+    <div class="flex flex-col min-h-dvh mx-auto px-6 max-w-xl">
+      {
+        !isHome && (
+          <header class="pt-16 sm:pt-24">
+            <a href="/" class="link-item tap">
+              ← index
+            </a>
+          </header>
+        )
+      }
+      <main class:list={["flex-1 flex flex-col", isHome ? "pt-16 sm:pt-24" : "pt-12"]}>
+        <slot />
+      </main>
+      <Footer />
     </div>
   </body>
 </html>

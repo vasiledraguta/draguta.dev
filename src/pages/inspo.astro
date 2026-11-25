@@ -4,25 +4,31 @@ import { inspo } from "@/data/inspo";
 ---
 
 <Layout title="inspo" description="developers and sites that inspired me">
-  <section class="pt-16">
-    <div class="space-y-2 mb-stack">
-      <h1>inspo</h1>
-      <p class="text-muted">developers and sites that inspired me.</p>
-    </div>
+  <section>
+    <header class="mb-10">
+      <h1 class="wordmark">inspo</h1>
+      <p class="tagline">developers and sites that inspired me.</p>
+    </header>
 
-    <ul class="space-y-2">
+    <ul class="rows">
       {
         inspo.map((person) => (
           <li>
-            <a href={person.url} target="_blank" rel="noopener noreferrer">
-              {person.name}
-              <span class="sr-only">(opens in new tab)</span>
+            <a
+              class="row"
+              href={person.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="row-title row-external">{person.name}</span>
+              <span class="row-meta">
+                {new URL(person.url).hostname.replace(/^www\./, "")}
+              </span>
+              <span class="sr-only"> (opens in new tab)</span>
             </a>
           </li>
         ))
       }
     </ul>
-
-    <a href="/" class="inline-block whitespace-nowrap mt-stack">back to home</a>
   </section>
 </Layout>
