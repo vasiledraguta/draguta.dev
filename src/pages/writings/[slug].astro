@@ -1,7 +1,6 @@
 ---
 import { render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
-import ScenePicker from "@/components/ScenePicker.astro";
 import TableOfContents from "@/components/TableOfContents.astro";
 import Hint from "@/components/Hint.astro";
 import Link from "@/components/Link.astro";
@@ -31,10 +30,6 @@ const { Content, headings } = await render(writing);
         {formatDate(writing.data.date)}
       </time>
     </header>
-
-    <div class="mb-stack">
-      <ScenePicker />
-    </div>
 
     <aside
       class="mb-stack xl:absolute xl:inset-y-0 xl:right-full xl:mb-0 xl:mr-16 xl:w-36 xl:pt-17"

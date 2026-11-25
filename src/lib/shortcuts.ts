@@ -1,11 +1,10 @@
 import { setText } from "@/lib/animate-text";
 import { readStorage, writeStorage } from "@/lib/storage";
-import { getVideo, toggleVideo } from "@/lib/video";
 
 type Theme = "light" | "dark";
 
 const THEME_KEY = "theme";
-const RESTING: Record<string, string> = { p: "playing", t: "dark" };
+const RESTING: Record<string, string> = { t: "dark" };
 
 let interacted = false;
 
@@ -24,23 +23,13 @@ function toggleTheme() {
   render(interacted);
 }
 
-function toggleZen() {
-  const zen = document.body.classList.toggle("zen");
-  document.getElementById("site-content")?.toggleAttribute("inert", zen);
-}
-
 export const shortcuts = [
   { key: "t", label: "theme", run: toggleTheme },
-  { key: "p", label: "video", run: toggleVideo },
-  { key: "z", label: "zen", run: toggleZen },
 ];
 
 function liveValue(key: string): string | null {
   if (key === "t") return getTheme();
-  if (key !== "p") return null;
-
-  const video = getVideo();
-  return video ? (video.paused ? "paused" : "playing") : null;
+  return null;
 }
 
 function render(animate: boolean) {
@@ -79,14 +68,8 @@ export function initShortcuts() {
 
   document.addEventListener("click", (e) => {
     const target = e.target as Element | null;
-    if (target?.closest("#zen-exit")) toggleZen();
     run(target?.closest<HTMLElement>("[data-shortcut]")?.dataset.shortcut);
   });
-
-  const video = getVideo();
-  const update = () => render(interacted);
-  video?.addEventListener("play", update);
-  video?.addEventListener("pause", update);
 
   render(false);
   document.addEventListener("astro:page-load", () => render(false));
