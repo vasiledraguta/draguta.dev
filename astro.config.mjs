@@ -10,6 +10,10 @@ import mdx from "@astrojs/mdx";
 export default defineConfig({
   site: "https://draguta.dev",
   trailingSlash: "never",
+  devToolbar: {
+    enabled: true,
+    placement: "bottom-right",
+  },
   integrations: [
     sitemap({ filter: (page) => !page.includes("/preview/") }),
     mdx(),
