@@ -29,28 +29,33 @@
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
-  --color-background: #fdfdfc;
-  --color-foreground: #21201c;
-  --color-muted: #63635e;
-  --color-faint: #8d8d86;
-  --color-border: #e9e9e7;
-  --color-hover: #f5f4f4;
+  --color-background: light-dark(#fdfdfc, #111110);
+  --color-foreground: light-dark(#21201c, #eeeeec);
+  --color-muted: light-dark(#63635e, #b5b3ad);
+  --color-faint: light-dark(#8d8d86, #7c7b74);
+  --color-border: light-dark(#e9e9e7, #2a2a28);
+  --color-hover: light-dark(#f5f4f4, #1b1b19);
 
   --weight-body: 450;
 }
 
 :root {
   color-scheme: light dark;
+  --dark: 0;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --dark: 1;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --color-background: #111110;
-    --color-foreground: #eeeeec;
-    --color-muted: #b5b3ad;
-    --color-faint: #7c7b74;
-    --color-border: #2a2a28;
-    --color-hover: #1b1b19;
+  :root:not([data-theme="light"]) {
+    --dark: 1;
   }
 }
 
@@ -344,8 +349,13 @@ a:focus-visible {
   background-size: calc(var(--spacing) * 2) var(--spacing);
 }
 
+:root[data-theme="dark"] .hint-trigger {
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4'%3E%3Cpath d='M0 2Q2 0 4 2T8 2' fill='none' stroke='%23a3a3a3'/%3E%3C/svg%3E");
+  --wave-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4'%3E%3Cpath d='M0 2Q2 0 4 2T8 2' fill='none' stroke='%23fafafa'/%3E%3C/svg%3E");
+}
+
 @media (prefers-color-scheme: dark) {
-  .hint-trigger {
+  :root:not([data-theme="light"]) .hint-trigger {
     --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4'%3E%3Cpath d='M0 2Q2 0 4 2T8 2' fill='none' stroke='%23a3a3a3'/%3E%3C/svg%3E");
     --wave-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4'%3E%3Cpath d='M0 2Q2 0 4 2T8 2' fill='none' stroke='%23fafafa'/%3E%3C/svg%3E");
   }
@@ -438,8 +448,15 @@ a:focus-visible {
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+:root[data-theme="dark"] .hint-card {
+  --glass: color-mix(in srgb, var(--color-background) 45%, transparent);
+  --glass-edge: color-mix(in srgb, var(--color-foreground) 12%, transparent);
+  --glass-shine: color-mix(in srgb, white 10%, transparent);
+  --glass-shadow: color-mix(in srgb, black 60%, transparent);
+}
+
 @media (prefers-color-scheme: dark) {
-  .hint-card {
+  :root:not([data-theme="light"]) .hint-card {
     --glass: color-mix(in srgb, var(--color-background) 45%, transparent);
     --glass-edge: color-mix(in srgb, var(--color-foreground) 12%, transparent);
     --glass-shine: color-mix(in srgb, white 10%, transparent);
@@ -528,4 +545,50 @@ a:focus-visible {
   .hint-popover:popover-open * {
     transition: none;
   }
+}
+
+.theme-toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 8);
+  margin: calc(var(--spacing) * -2);
+  border-radius: calc(var(--spacing) * 2);
+  color: var(--color-muted);
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--color-foreground);
+}
+
+.theme-toggle:active {
+  scale: 0.94;
+}
+
+.theme-toggle svg {
+  grid-area: 1 / 1;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+  transition-property: opacity, scale, rotate, filter;
+  transition-duration: 0.2s;
+  transition-timing-function: var(--ease-out);
+}
+
+.theme-toggle .theme-sun {
+  opacity: var(--dark);
+  scale: calc(1 - (1 - var(--dark)) / 2);
+  rotate: calc((1 - var(--dark)) * -90deg);
+  filter: blur(calc((1 - var(--dark)) * 2px));
+}
+
+.theme-toggle .theme-moon {
+  opacity: calc(1 - var(--dark));
+  scale: calc(1 - var(--dark) / 2);
+  rotate: calc(var(--dark) * 90deg);
+  filter: blur(calc(var(--dark) * 2px));
 }
