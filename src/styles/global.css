@@ -188,6 +188,26 @@ a[target="_blank"]:not(.link-item, .row):hover::after,
   }
 }
 
+.say-hello {
+  color: var(--color-foreground);
+}
+
+.say-hello .animated-host > span {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(
+    in srgb,
+    var(--color-foreground) 25%,
+    transparent
+  );
+  text-underline-offset: calc(1em / 5);
+  transition: text-decoration-color 0.15s ease;
+}
+
+.say-hello:hover .animated-host > span {
+  text-decoration-color: var(--color-foreground);
+}
+
 .section-label {
   color: var(--color-foreground);
   font-weight: 550;

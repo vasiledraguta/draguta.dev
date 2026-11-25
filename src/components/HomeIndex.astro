@@ -18,6 +18,19 @@ const writings = await getWritings();
       currently at garmin, in cluj-napoca. bachelor of computer science and an
       aspiring shit poster on the internet.
     </p>
+    <p>
+      you can find me on <a
+        href="https://x.com/vasiledraguta"
+        target="_blank"
+        rel="me noopener noreferrer"
+        >x<span class="sr-only"> (opens in new tab)</span></a
+      > and <a
+        href="https://github.com/vasiledraguta"
+        target="_blank"
+        rel="me noopener noreferrer"
+        >github<span class="sr-only"> (opens in new tab)</span></a
+      >, or say hello at <SayHello />.
+    </p>
   </header>
 
   <section aria-labelledby="made-label">
@@ -50,50 +63,13 @@ const writings = await getWritings();
           <li>
             <a class="row" href={`/writings/${writing.id}`}>
               <span class="row-title">{writing.data.title}</span>
-              <time
-                class="row-meta"
-                datetime={writing.data.date.toISOString()}
-              >
+              <time class="row-meta" datetime={writing.data.date.toISOString()}>
                 {formatDate(writing.data.date)}
               </time>
             </a>
           </li>
         ))
       }
-    </ul>
-  </section>
-
-  <section aria-labelledby="elsewhere-label">
-    <h2 id="elsewhere-label" class="section-label">elsewhere</h2>
-    <ul class="rows">
-      <li>
-        <a
-          class="row"
-          href="https://x.com/vasiledraguta"
-          target="_blank"
-          rel="me noopener noreferrer"
-        >
-          <span class="row-title row-external">x</span>
-          <span class="row-meta">@vasiledraguta</span>
-          <span class="sr-only"> (opens in new tab)</span>
-        </a>
-      </li>
-      <li>
-        <a
-          class="row"
-          href="https://github.com/vasiledraguta"
-          target="_blank"
-          rel="me noopener noreferrer"
-        >
-          <span class="row-title row-external">github</span>
-          <span class="row-meta">vasiledraguta</span>
-          <span class="sr-only"> (opens in new tab)</span>
-        </a>
-      </li>
-      <li class="row">
-        <span class="row-title">email</span>
-        <span class="row-meta"><SayHello /></span>
-      </li>
     </ul>
   </section>
 </div>
