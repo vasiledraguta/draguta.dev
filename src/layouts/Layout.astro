@@ -118,47 +118,6 @@ const jsonLd = {
     <Font cssVariable="--font-jetbrains-mono" />
 
     <ClientRouter />
-    <script is:inline>
-      (function () {
-        function preference() {
-          var stored = null;
-
-          try {
-            stored = localStorage.getItem("theme");
-          } catch (e) {
-            stored = null;
-          }
-
-          if (stored === "light" || stored === "dark") return stored;
-
-          var system = window.matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "light";
-
-          try {
-            localStorage.setItem("theme", system);
-          } catch (e) {
-            return system;
-          }
-
-          return system;
-        }
-
-        function applyTheme() {
-          document.documentElement.classList.toggle(
-            "dark",
-            preference() === "dark"
-          );
-        }
-
-        applyTheme();
-
-        if (!window.__themeInit) {
-          window.__themeInit = true;
-          document.addEventListener("astro:after-swap", applyTheme);
-        }
-      })();
-    </script>
   </head>
   <body>
     <div id="site-content" class="transition-opacity duration-500">
@@ -174,14 +133,5 @@ const jsonLd = {
         <Footer />
       </div>
     </div>
-    <script>
-      import { initShortcuts } from "@/lib/shortcuts";
-
-      try {
-        initShortcuts();
-      } catch (error) {
-        console.error("Failed to init keyboard shortcuts:", error);
-      }
-    </script>
   </body>
 </html>
