@@ -17,12 +17,18 @@ export default defineConfig({
 
   fonts: [
     {
-      provider: fontProviders.google(),
-      name: "Onest",
-      cssVariable: "--font-onest",
-      weights: ["400 600"],
-      styles: ["normal"],
-      subsets: ["latin", "latin-ext"],
+      provider: fontProviders.local(),
+      name: "Inter",
+      cssVariable: "--font-inter",
+      options: {
+        variants: [
+          {
+            src: ["./src/assets/fonts/InterVariable.woff2"],
+            weight: "100 900",
+            style: "normal",
+          },
+        ],
+      },
       fallbacks: [
         "ui-sans-serif",
         "system-ui",

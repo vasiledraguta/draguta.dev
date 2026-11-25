@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-onest);
+  --font-sans: var(--font-inter);
   --font-serif: var(--font-newsreader);
   --font-mono: var(--font-jetbrains-mono);
 
@@ -71,6 +71,8 @@ body {
   font-weight: var(--weight-body);
   letter-spacing: var(--tracking-normal);
   text-rendering: optimizeLegibility;
+  font-feature-settings: "cv01", "ss03";
+  font-optical-sizing: auto;
   background-color: var(--color-background);
   color: var(--color-foreground);
   margin: 0;
