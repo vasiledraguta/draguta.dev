@@ -14,10 +14,7 @@ export default defineConfig({
     enabled: true,
     placement: "bottom-right",
   },
-  integrations: [
-    sitemap({ filter: (page) => !page.includes("/preview/") }),
-    mdx(),
-  ],
+  integrations: [sitemap(), mdx()],
 
   fonts: [
     {
