@@ -1,11 +1,35 @@
 type Theme = "light" | "dark";
 
+const STORAGE_KEY = "theme";
+
+const isTheme = (value: unknown): value is Theme =>
+  value === "light" || value === "dark";
+
+function load(): Theme | null {
+  try {
+    const value = localStorage.getItem(STORAGE_KEY);
+    return isTheme(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function save(theme: Theme | null) {
+  try {
+    if (theme) localStorage.setItem(STORAGE_KEY, theme);
+    else localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    return;
+  }
+}
+
 let chosen: Theme | null = null;
 
 const systemQuery = () => window.matchMedia("(prefers-color-scheme: dark)");
 
-const current = (): Theme =>
-  chosen ?? (systemQuery().matches ? "dark" : "light");
+const system = (): Theme => (systemQuery().matches ? "dark" : "light");
+
+const current = (): Theme => chosen ?? system();
 
 function apply(root: HTMLElement = document.documentElement) {
   if (chosen) root.dataset.theme = chosen;
@@ -37,11 +61,16 @@ export function initTheme() {
   if (document.documentElement.dataset.themeReady !== undefined) return;
   document.documentElement.dataset.themeReady = "";
 
+  chosen = load();
+  apply();
+
   document.addEventListener("click", (e) => {
     const target = e.target as Element | null;
     if (!target?.closest("[data-theme-toggle]")) return;
 
-    chosen = current() === "dark" ? "light" : "dark";
+    const next = current() === "dark" ? "light" : "dark";
+    chosen = next === system() ? null : next;
+    save(chosen);
     withoutTransitions(() => {
       apply();
       label();
