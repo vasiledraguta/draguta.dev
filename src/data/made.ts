@@ -6,9 +6,9 @@ export interface Project {
 
 export const made: Project[] = [
   {
-    title: "porsche ui",
-    description: "a porsche screen, but on the web",
-    url: "https://porsche-ui.vercel.app",
+    title: "craft",
+    description: "where my small experiments live",
+    url: "https://craft.draguta.dev",
   },
   {
     title: "mimir",
