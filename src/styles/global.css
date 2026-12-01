@@ -87,7 +87,11 @@ body {
 }
 
 ::selection {
-  background-color: color-mix(in srgb, var(--color-foreground) 12%, transparent);
+  background-color: color-mix(
+    in srgb,
+    var(--color-foreground) 12%,
+    transparent
+  );
 }
 
 @layer base {
@@ -273,7 +277,6 @@ a[target="_blank"]:not(.link-item, .row):hover::after,
 .tagline {
   color: var(--color-muted);
 }
-
 
 @utility measure {
   max-width: var(--measure);

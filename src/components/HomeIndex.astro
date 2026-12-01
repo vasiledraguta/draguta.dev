@@ -19,57 +19,63 @@ const writings = await getWritings();
       aspiring shit poster on the internet.
     </p>
     <p>
-      you can find me on <a
+      you can find me on{" "}
+      <a
         href="https://x.com/vasiledraguta"
         target="_blank"
         rel="me noopener noreferrer"
-        >x<span class="sr-only"> (opens in new tab)</span></a
-      > and <a
+      >
+        x<span class="sr-only"> (opens in new tab)</span>
+      </a>{" "}
+      and{" "}
+      <a
         href="https://github.com/vasiledraguta"
         target="_blank"
         rel="me noopener noreferrer"
-        >github<span class="sr-only"> (opens in new tab)</span></a
-      >, or say hello at <SayHello />.
+      >
+        github<span class="sr-only"> (opens in new tab)</span>
+      </a>
+      , or say hello at <SayHello />.
     </p>
   </header>
 
   <section aria-labelledby="made-label">
-    <h2 id="made-label" class="section-label">made</h2>
+    <h2 id="made-label" class="section-label">
+      made
+    </h2>
     <ul class="rows">
-      {
-        made.map((project) => (
-          <li>
-            <a
-              class="row"
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="row-title row-external">{project.title}</span>
-              <span class="row-meta">{project.description}</span>
-              <span class="sr-only"> (opens in new tab)</span>
-            </a>
-          </li>
-        ))
-      }
+      {made.map((project) => (
+        <li>
+          <a
+            class="row"
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="row-title row-external">{project.title}</span>
+            <span class="row-meta">{project.description}</span>
+            <span class="sr-only"> (opens in new tab)</span>
+          </a>
+        </li>
+      ))}
     </ul>
   </section>
 
   <section aria-labelledby="writings-label">
-    <h2 id="writings-label" class="section-label">writings</h2>
+    <h2 id="writings-label" class="section-label">
+      writings
+    </h2>
     <ul class="rows">
-      {
-        writings.map((writing) => (
-          <li>
-            <a class="row" href={`/writings/${writing.id}`}>
-              <span class="row-title">{writing.data.title}</span>
-              <time class="row-meta" datetime={writing.data.date.toISOString()}>
-                {formatDate(writing.data.date)}
-              </time>
-            </a>
-          </li>
-        ))
-      }
+      {writings.map((writing) => (
+        <li>
+          <a class="row" href={`/writings/${writing.id}`}>
+            <span class="row-title">{writing.data.title}</span>
+            <time class="row-meta" datetime={writing.data.date.toISOString()}>
+              {formatDate(writing.data.date)}
+            </time>
+          </a>
+        </li>
+      ))}
     </ul>
   </section>
 </div>

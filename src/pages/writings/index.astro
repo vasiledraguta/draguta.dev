@@ -12,26 +12,21 @@ const writings = await getWritings();
       <p class="tagline">things i've written.</p>
     </header>
 
-    {
-      writings.length > 0 ? (
-        <ul class="rows">
-          {writings.map((writing) => (
-            <li>
-              <a class="row" href={`/writings/${writing.id}`}>
-                <span class="row-title">{writing.data.title}</span>
-                <time
-                  class="row-meta"
-                  datetime={writing.data.date.toISOString()}
-                >
-                  {formatDate(writing.data.date)}
-                </time>
-              </a>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p class="text-muted">nothing here yet.</p>
-      )
-    }
+    {writings.length > 0 ? (
+      <ul class="rows">
+        {writings.map((writing) => (
+          <li>
+            <a class="row" href={`/writings/${writing.id}`}>
+              <span class="row-title">{writing.data.title}</span>
+              <time class="row-meta" datetime={writing.data.date.toISOString()}>
+                {formatDate(writing.data.date)}
+              </time>
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="text-muted">nothing here yet.</p>
+    )}
   </section>
 </Layout>

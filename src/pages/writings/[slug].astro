@@ -23,17 +23,12 @@ const { Content, headings } = await render(writing);
   <article class="relative">
     <header class="mb-10">
       <h1 class="wordmark">{writing.data.title}</h1>
-      <time
-        class="block tagline"
-        datetime={writing.data.date.toISOString()}
-      >
+      <time class="block tagline" datetime={writing.data.date.toISOString()}>
         {formatDate(writing.data.date)}
       </time>
     </header>
 
-    <aside
-      class="mb-stack xl:absolute xl:inset-y-0 xl:right-full xl:mb-0 xl:mr-16 xl:w-36 xl:pt-24"
-    >
+    <aside class="mb-stack xl:absolute xl:inset-y-0 xl:right-full xl:mb-0 xl:mr-16 xl:w-36 xl:pt-24">
       <div class="xl:sticky xl:top-8">
         <TableOfContents headings={headings} />
       </div>

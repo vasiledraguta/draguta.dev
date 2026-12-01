@@ -11,24 +11,22 @@ import { inspo } from "@/data/inspo";
     </header>
 
     <ul class="rows">
-      {
-        inspo.map((person) => (
-          <li>
-            <a
-              class="row"
-              href={person.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="row-title row-external">{person.name}</span>
-              <span class="row-meta">
-                {new URL(person.url).hostname.replace(/^www\./, "")}
-              </span>
-              <span class="sr-only"> (opens in new tab)</span>
-            </a>
-          </li>
-        ))
-      }
+      {inspo.map((person) => (
+        <li>
+          <a
+            class="row"
+            href={person.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="row-title row-external">{person.name}</span>
+            <span class="row-meta">
+              {new URL(person.url).hostname.replace(/^www\./, "")}
+            </span>
+            <span class="sr-only"> (opens in new tab)</span>
+          </a>
+        </li>
+      ))}
     </ul>
   </section>
 </Layout>

@@ -11,22 +11,20 @@ import { made } from "@/data/made";
     </header>
 
     <ul class="rows">
-      {
-        made.map((project) => (
-          <li>
-            <a
-              class="row"
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="row-title row-external">{project.title}</span>
-              <span class="row-meta">{project.description}</span>
-              <span class="sr-only"> (opens in new tab)</span>
-            </a>
-          </li>
-        ))
-      }
+      {made.map((project) => (
+        <li>
+          <a
+            class="row"
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="row-title row-external">{project.title}</span>
+            <span class="row-meta">{project.description}</span>
+            <span class="sr-only"> (opens in new tab)</span>
+          </a>
+        </li>
+      ))}
     </ul>
   </section>
 </Layout>
